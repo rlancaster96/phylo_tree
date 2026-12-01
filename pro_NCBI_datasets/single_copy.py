@@ -8,8 +8,8 @@
 import argparse
 def get_args():
     parser = argparse.ArgumentParser(description="Takes the output of a diamond blast (matches.tsv) and outputs genes that align to a single CyCOG; textfile returns the cycog and gene.")
-    parser.add_argument("-m", "--matchfile", help="Specify the file name for read 1", required=True, type=str)
-    parser.add_argument("-o", "--outfile", help="Specify the file name for index 1", required=True, type=str)
+    parser.add_argument("-m", "--matchfile", help="", required=True, type=str)
+    parser.add_argument("-o", "--outfile", help="", required=True, type=str)
     return parser.parse_args()
 
 args = get_args()
