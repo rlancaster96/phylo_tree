@@ -1,0 +1,7 @@
+## ignore all NCBI files ##
+pro_NCBI_datasets/downloads/*
+*.faa
+*.fna
+
+## all large test files ##
+pro_NCBI_datasets/test/*
