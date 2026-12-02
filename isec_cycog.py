@@ -52,29 +52,60 @@ for file in cycog_files:
             line_clean = line.strip().split()
             if line_clean[1] in intersect:
                 wh.write(line)
-                
+
+# # filter the .faa file to only include the single copy genes.
+# for file in faa_files:
+#     basename = file.split('.')[0]
+#     out_faa = protein_files + "/" + basename + ".single_copy.faa"
+#     faa_path = protein_files + "/" + file
+#     singles_path = protein_files + "/" + basename + ".faa.matches.tsv.cycogs.tsv.singles.tsv"
+#     genes = []
+#     with open(singles_path, "r") as singlefile:
+#         header = singlefile.readline()
+#         for line in singlefile:
+#             line = line.strip().split()
+#             gene = line[0]
+#             genes.append(gene)
+#     with open(faa_path, "r") as faar, open(out_faa, "w") as faaw:
+#         for line in faar:
+#             if line.startswith(">"): # get fasta header
+#                 line2 = line.split(" ") # split the header on whitespace
+#                 gene = line2[0].split(">")[1] # extract just the gene name 
+#                 if gene in genes:
+#                     faaw.write(line)
+#                     seq = faar.readline()
+#                     faaw.write(seq)
+#                 else:
+#                     continue
+
 for file in faa_files:
     basename = file.split('.')[0]
-    print(file)
-    print(basename)
+    strain = basename.split("_")[:1]
     out_faa = protein_files + "/" + basename + ".single_copy.faa"
     faa_path = protein_files + "/" + file
     singles_path = protein_files + "/" + basename + ".faa.matches.tsv.cycogs.tsv.singles.tsv"
-    genes = []
+    genes = {}
     with open(singles_path, "r") as singlefile:
         header = singlefile.readline()
         for line in singlefile:
             line = line.strip().split()
             gene = line[0]
-            genes.append(gene)
+            cycog = line[1]
+            genes[gene] = cycog
     with open(faa_path, "r") as faar, open(out_faa, "w") as faaw:
         for line in faar:
             if line.startswith(">"): # get fasta header
-                line2 = line.split(" ") # split the header on whitespace
+                line2 = line.strip().split(" ") # split the header on whitespace
                 gene = line2[0].split(">")[1] # extract just the gene name 
                 if gene in genes:
-                    faaw.write(line)
+                    alignmentdetails = line2[1:]
+                    # use this print string if you want to retain the original annotation from the published NCBI faa file. (NOT cycog annotation)
+                    # faaw.write(f">{strain[0]}-{genes[gene]} ({gene}) {' '.join(alignmentdetails)}\n")
+                    # use this print string if you don't want to retain any annotation info from the original faa file.
+                    faaw.write(f">{strain[0]}-{genes[gene]} ({gene})\n")
                     seq = faar.readline()
                     faaw.write(seq)
                 else:
                     continue
+
+                
