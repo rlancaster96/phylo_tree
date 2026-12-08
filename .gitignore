@@ -5,3 +5,11 @@ pro_NCBI_datasets/downloads/*
 
 ## all large test files ##
 pro_NCBI_datasets/test/*
+
+## all output 
+clustalo_output/
+diamond_output/
+shared_cycogs_faa/
+
+## all slurm run files ##
+slurm-*

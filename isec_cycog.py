@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-protein_files="/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline_test"
+protein_files="/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline"
 outfile= protein_files + "/single_copy_cycogs.tsv"
 
 from os import listdir
@@ -83,7 +83,7 @@ for file in faa_files:
     strain = basename.split("_")[:1]
     out_faa = protein_files + "/" + basename + ".single_copy.faa"
     faa_path = protein_files + "/" + file
-    singles_path = protein_files + "/" + basename + ".faa.matches.tsv.cycogs.tsv.singles.tsv"
+    singles_path = protein_files + "/" + basename + ".faa.oneline.faa.matches.tsv.cycogs.tsv.singles.tsv"
     genes = {}
     with open(singles_path, "r") as singlefile:
         header = singlefile.readline()
