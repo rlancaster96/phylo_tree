@@ -3,12 +3,10 @@
 from os import listdir
 from os.path import isfile, join
 # get only files not subdirectories from the protein_files directory
-protein_files = "/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline"
+protein_files = "/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/oneline-12-9-2026"
 
 onlyfiles = [f for f in listdir(protein_files) if isfile(join(protein_files, f))]
 faa_files = [x for x in onlyfiles if x.endswith("single_copy.faa")]
-
-cycogs_dict = {}
 
 for file in faa_files:
     path = protein_files + "/" + file

@@ -3,7 +3,7 @@
 #SBATCH --job-name=singlcpy
 
 SCRIPT=/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/single_copy.py
-DMND_OUTPUT=/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline
+DMND_OUTPUT=/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/oneline-12-9-2026
 
 cd $DMND_OUTPUT
 for file in ${DMND_OUTPUT}/*.matches.tsv; do

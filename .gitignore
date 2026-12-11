@@ -8,8 +8,10 @@ pro_NCBI_datasets/test/*
 
 ## all output 
 clustalo_output/
+clustalo_input/
 diamond_output/
 shared_cycogs_faa/
+FastTree/
 
 ## all slurm run files ##
 slurm-*

@@ -5,7 +5,7 @@
 #SBATCH --ntasks 1
 #SBATCH --cpus-per-task 8
 
-PROTEIN_DIR=/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline
+PROTEIN_DIR=/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/oneline-12-9-2026
 CYCOG_DB=/scratch/lancas-longpro_genomics3/lancas-longpro_genomics2/ProSynTax/CyCOG6.dmnd
 
 for file in ${PROTEIN_DIR}/*; do

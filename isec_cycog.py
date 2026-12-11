@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-protein_files="/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/protein/all_protein/oneline"
+protein_files="/scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/oneline-12-9-2026"
 outfile= protein_files + "/single_copy_cycogs.tsv"
 
 from os import listdir
@@ -79,8 +79,11 @@ for file in cycog_files:
 #                     continue
 
 for file in faa_files:
+    # get strain name from file name
     basename = file.split('.')[0]
-    strain = basename.split("_")[:1]
+    strain_all = basename.split(".")[0]
+    strainlist = basename.split("_")[:-1]
+    strainname = ('_'.join(strainlist))
     out_faa = protein_files + "/" + basename + ".single_copy.faa"
     faa_path = protein_files + "/" + file
     singles_path = protein_files + "/" + basename + ".faa.oneline.faa.matches.tsv.cycogs.tsv.singles.tsv"
@@ -100,9 +103,9 @@ for file in faa_files:
                 if gene in genes:
                     alignmentdetails = line2[1:]
                     # use this print string if you want to retain the original annotation from the published NCBI faa file. (NOT cycog annotation)
-                    # faaw.write(f">{strain[0]}-{genes[gene]} ({gene}) {' '.join(alignmentdetails)}\n")
+                    # faaw.write(f">{strainname}-{genes[gene]} ({gene}) {' '.join(alignmentdetails)}\n")
                     # use this print string if you don't want to retain any annotation info from the original faa file.
-                    faaw.write(f">{strain[0]}-{genes[gene]} ({gene})\n")
+                    faaw.write(f">{strainname}-{genes[gene]} ({gene})\n")
                     seq = faar.readline()
                     faaw.write(seq)
                 else:
