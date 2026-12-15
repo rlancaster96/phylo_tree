@@ -6,6 +6,6 @@
 #     /scratch/lancas-longpro_genomics3/pro_NCBI_datasets/oneline_fasta.py -f ${file} -o ${file}.oneline.fna;
 # done
 
-for file in /scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/downloads/all_protein/*; do
+for file in /scratch/lancas-longpro_genomics3/phylo_tree/424_cycog_2026-12-11/syn_strains/*; do
     /scratch/lancas-longpro_genomics3/phylo_tree/pro_NCBI_datasets/oneline_fasta.py -f ${file} -o ${file}.oneline.faa;
 done

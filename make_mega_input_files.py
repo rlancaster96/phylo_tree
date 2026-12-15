@@ -5,7 +5,7 @@
 from os import listdir
 from os.path import isfile, join
 # get only files not subdirectories from the protein_files directory
-clustalo_files = "/scratch/lancas-longpro_genomics3/phylo_tree/clustalo_output"
+clustalo_files = "/scratch/lancas-longpro_genomics4/phylo_tree/424_cycog_2026-12-11/clustalo_input_issues"
 
 onlyfiles = [f for f in listdir(clustalo_files) if isfile(join(clustalo_files, f))]
 faa_files = [x for x in onlyfiles if x.endswith(".clustalo.faa")]

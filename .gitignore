@@ -12,6 +12,7 @@ clustalo_input/
 diamond_output/
 shared_cycogs_faa/
 FastTree/
+424_cycog_2026-12-11/
 
 ## all slurm run files ##
 slurm-*
