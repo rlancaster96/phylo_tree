@@ -1,18 +1,5 @@
-## ignore all NCBI files ##
-pro_NCBI_datasets/downloads/*
-*.faa
-*.fna
+## ignore NCBI genome files ##
+pro_NCBI_datasets/downloads
 
-## all large test files ##
-pro_NCBI_datasets/test/*
-
-## all output 
-clustalo_output/
-clustalo_input/
-diamond_output/
-shared_cycogs_faa/
-FastTree/
-424_cycog_2026-12-11/
-
-## all slurm run files ##
-slurm-*
+## ignore run files ## 
+424_cycog_2026-12-11
