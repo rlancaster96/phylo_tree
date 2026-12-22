@@ -90,4 +90,6 @@ Methods are based on [Coe et al 2025](https://www.nature.com/articles/s41597-025
 
 References
 
-Coe, A., Mullet, J.I., Vo, N.N. et al. A curated protein dataset for taxonomic classification of Prochlorococcus and Synechococcus in metagenomes. Sci Data 12, 1895 (2025). https://doi.org/10.1038/s41597-025-06164-5
+Coe, Allison, James I. Mullet, Nhi N. Vo, et al. 2025. “A Curated Protein Dataset for Taxonomic Classification of Prochlorococcus and Synechococcus in Metagenomes.” Scientific Data 12 (1): 1895. https://doi.org/10.1038/s41597-025-06164-5.
+
+Berube, Paul M., Steven J. Biller, Thomas Hackl, et al. 2018. “Single Cell Genomes of Prochlorococcus, Synechococcus, and Sympatric Microbes from Diverse Marine Environments.” Scientific Data 5 (1): 180154. https://doi.org/10.1038/sdata.2018.154.
