@@ -81,7 +81,12 @@ Methods are based on [Coe et al 2025](https://www.nature.com/articles/s41597-025
 9. Format files for MEGA input with [`make_mega_input_files.py`](make_mega_input_files.py)
 10. Concatenate sequences with MEGA v11.0.13 (run locally on RL laptop)
 11. Run the concatenated sequence in fasttreeMP v2.2.0 with same specs as Coe paper `~/FastTree -lg -boot 100 concatenated_sequence.fas > tree` with [`run_fasttreemp.sbatch`](run_fasttreemp.sbatch)
-12. Visualize newick tree file using R code 
+12. Visualize newick tree file using R [`view_lab_tree.R`](view_lab_tree.R). SS51 and MIT1304 did not resolve correct taxonomy and were dropped from the tree.
+
+![Circular Lab strains tree](./svgs/circular_lab_strains_tree.svg)
+
+![Rectangular Lab strains tree](./svgs/rectangular_lab_strains_tree.svg)
+
 
 References
 
